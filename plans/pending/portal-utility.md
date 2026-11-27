@@ -1,6 +1,6 @@
 # Portal Utility "new-enviro": alat life-hack, smartphone-hack, dan PC-hack
 Ticket: belum ada (repositori belum memakai issue tracker)
-Status: **DRAF, menunggu persetujuan**. Belum ada kode yang dibuat.
+Status: **Keputusan sudah dijawab, menunggu persetujuan akhir**. Belum ada kode yang dibuat.
 
 ## Latar belakang
 
@@ -43,12 +43,18 @@ Usaha: S = kecil, M = sedang.
 | C3 | **Rename file massal** (Chrome/Edge desktop) | Ganti nama banyak file sekaligus lewat File System Access API | Sedang | M |
 | C4 | **QR Wi-Fi** | Buat QR untuk berbagi Wi-Fi rumah ke tamu | Sedang | S |
 
-### Rekomendasi gelombang pertama (MVP)
-1. **A1 Kompres foto/dokumen**: dampak paling luas dan sering dibutuhkan mendesak.
-2. **A3 Gambar → PDF**: pasangan alami A1 untuk berkas pendaftaran.
-3. **A4 Cek penipuan**: dampak sosial besar dan kasusnya sangat sering di Indonesia.
-4. **B1 Kalkulator cicilan & pinjol**: literasi keuangan, mudah dibuat.
-5. **A5 + A6 WA tanpa simpan & kode USSD**: kecil, sering dipakai, dan pengguna cenderung kembali.
+### D. Rumah digital (usulan pemilik repo)
+| # | Alat | Masalah yang diselesaikan | Dampak | Usaha |
+| --- | --- | --- | --- | --- |
+| D1 | **Checklist optimasi & keamanan perangkat rumah** | Router, HP, smart TV, dan CCTV dibiarkan dengan password dan pengaturan bawaan: rawan dibobol, boros, lambat | Sangat tinggi | M |
+
+### Gelombang pertama (MVP, sudah dipilih)
+1. **A1 Kompres foto/dokumen + A3 Gambar → PDF**
+2. **A4 Cek penipuan**
+3. **D1 Checklist rumah digital**: router Wi-Fi, HP Android, smart TV/Android TV, CCTV/kamera IP
+
+Gelombang kedua (urutan ditinjau ulang setelah MVP): B1 cicilan/pinjol, A5+A6 WA &
+USSD, D1 untuk PC Windows/printer/IoT, lalu sisanya.
 
 ## Arsitektur (rekomendasi)
 
@@ -103,21 +109,22 @@ Selesai bila: setiap alat punya halaman, terdaftar di registry, dan lolos tesnya
 - Kriteria: tempel teks/link → daftar tanda bahaya (ekstensi .apk, domain mirip bank, link pemendek, kata kunci desakan) dengan penjelasan
 - Verifikasi: `npx playwright test tests/cek-penipuan.spec.js` (kumpulan contoh pesan asli yang sudah dianonimkan)
 - Diblokir oleh: 1.1
-#### Langkah 2.4: B1 Kalkulator cicilan & pinjol (Ukuran: S)
-- Kriteria: bunga efektif tahunan dan total bayar sesuai rumus anuitas/flat; peringatan bila melewati batas OJK
-- Verifikasi: `npx playwright test tests/cicilan.spec.js`
+#### Langkah 2.4: D1 Mesin checklist + router Wi-Fi (Ukuran: M)
+- Kriteria: data checklist per perangkat dalam berkas data terpisah (mudah ditambah); centang tersimpan di localStorage; skor per perangkat
+- Isi router: login admin per ISP/merek umum (IndiHome/ZTE/Huawei/Fiberhome, Biznet, First Media, MyRepublic, dll.), ganti password admin & Wi-Fi, WPA2/WPA3, matikan WPS, update firmware, pilihan kanal
+- Verifikasi: `npx playwright test tests/rumah-digital.spec.js`
 - Diblokir oleh: 1.1
-#### Langkah 2.5: A5 WA tanpa simpan + A6 kode USSD (Ukuran: S)
-- Kriteria: normalisasi 08/+62/62; tautan tel: untuk USSD
-- Verifikasi: `npx playwright test tests/wa-ussd.spec.js`
-- Diblokir oleh: 1.1
+#### Langkah 2.5: D1 isi HP Android, smart TV, CCTV (Ukuran: S)
+- Kriteria: tiap perangkat 8–15 langkah dengan alasan singkat dan lokasi menu; tanpa klaim yang tidak bisa diverifikasi
+- Verifikasi: `npx playwright test tests/rumah-digital.spec.js` + tinjauan isi
+- Diblokir oleh: 2.4
 
-Langkah 2.1 sampai 2.5 bisa dikerjakan paralel setelah 1.1 selesai.
+Langkah 2.1, 2.2, 2.3, dan 2.4 bisa dikerjakan paralel setelah 1.1 selesai; 2.5 menunggu 2.4.
 
 ### Fase 3: Publikasi
 Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 #### Langkah 3.1: Deploy otomatis (Ukuran: S)
-- Kriteria: push ke branch utama → situs ter-update; tes jalan di CI
+- Kriteria: repo dijadikan publik (cek dulu tidak ada data rahasia di riwayat git); GitHub Pages aktif; push ke `main` → situs ter-update; tes jalan di CI
 - Verifikasi: workflow GitHub Actions hijau + URL terbuka
 - Diblokir oleh: Fase 1, keputusan hosting
 
@@ -127,10 +134,14 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Format aplikasi | PWA statis (usulan) | Satu kode untuk Android dan PC, bisa offline, bisa dikembangkan dari ponsel |
 | Stack | HTML/JS biasa tanpa build (usulan) | Mudah ditinjau di layar kecil; tanpa rantai build |
 | Privasi | Semua diproses di perangkat (usulan) | Dokumen pribadi (KTP/KK) tidak boleh keluar dari perangkat |
-| Hosting | *menunggu jawaban* | Repo privat; GitHub Pages untuk repo privat butuh paket berbayar |
+| Format aplikasi (disetujui) | PWA | Dijawab pemilik repo |
+| Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
+| Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
+| MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
+| Bentuk D1 (disetujui) | Checklist interaktif + skor, progres di perangkat | Dipilih pemilik repo |
+| Cakupan D1 (disetujui) | Router, HP Android, smart TV, CCTV; PC/printer/IoT nanti | Dipilih pemilik repo |
 
 ## Belum ditentukan
-- Fase 3: hosting (lihat pertanyaan).
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
 
