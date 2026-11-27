@@ -1,6 +1,6 @@
 # Portal Utility "new-enviro": alat life-hack, smartphone-hack, dan PC-hack
 Ticket: belum ada (repositori belum memakai issue tracker)
-Status: **Keputusan sudah dijawab, menunggu persetujuan akhir**. Belum ada kode yang dibuat.
+Status: **Disetujui 2026-11-27**, sedang dikerjakan.
 
 ## Latar belakang
 
@@ -86,12 +86,12 @@ File: `index.html`, `assets/*`, `tools/registry.js`, `manifest.webmanifest`, `sw
 
 #### Langkah 1.1: Beranda + registry alat (Ukuran: S)
 - Kriteria: kartu alat per kategori; pencarian; tanpa scroll horizontal di 360px
-- Verifikasi: `npx playwright test tests/portal.spec.js`
+- Verifikasi: `npm test` (tests/portal.test.cjs)
 - Diblokir oleh: tidak ada
 
 #### Langkah 1.2: PWA offline (Ukuran: S)
 - Kriteria: manifest valid; service worker meng-cache halaman; halaman terbuka saat offline
-- Verifikasi: `npx playwright test tests/pwa.spec.js`
+- Verifikasi: `npm test` (tests/pwa.test.cjs)
 - Diblokir oleh: 1.1
 
 ### Fase 2: Alat gelombang pertama (satu alat = satu irisan vertikal)
@@ -135,6 +135,8 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Stack | HTML/JS biasa tanpa build (usulan) | Mudah ditinjau di layar kecil; tanpa rantai build |
 | Privasi | Semua diproses di perangkat (usulan) | Dokumen pribadi (KTP/KK) tidak boleh keluar dari perangkat |
 | Format aplikasi (disetujui) | PWA | Dijawab pemilik repo |
+| Runner tes | `node --test` + pustaka `playwright` yang sudah terpasang | Tanpa memasang dependensi baru; `npx playwright test` di rencana awal butuh @playwright/test |
+| Nama portal | "Kotak Alat" (sementara) | Butuh nama yang tampil di beranda dan saat di-install; mudah diganti di index.html dan manifest |
 | Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
 | Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
 | MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
@@ -142,6 +144,7 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Cakupan D1 (disetujui) | Router, HP Android, smart TV, CCTV; PC/printer/IoT nanti | Dipilih pemilik repo |
 
 ## Belum ditentukan
+- Pengaturan repo yang harus dilakukan pemilik sendiri (sesi ini tidak diizinkan mengubah pengaturan): jadikan `main` sebagai branch default, ubah repo jadi publik, aktifkan GitHub Pages.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
 
@@ -153,6 +156,6 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 ## Progres
 | Fase | Status |
 | --- | --- |
-| 1 Kerangka portal | Belum mulai |
+| 1 Kerangka portal | Selesai (PR fase 1), 7 tes lolos |
 | 2 Alat gelombang pertama | Belum mulai |
 | 3 Publikasi | Belum mulai |

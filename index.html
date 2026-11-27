@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotak Alat</title>
+  <meta name="description" content="Alat gratis untuk urusan HP, PC, dan rumah digital. Semua diproses di perangkat Anda.">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a class="brand" href="./">Kotak<span>Alat</span></a></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Alat praktis untuk HP, PC, dan rumah</h1>
+      <p>Gratis, tanpa daftar, dan bisa dipakai offline. File Anda tidak pernah dikirim ke mana pun.</p>
+    </section>
+    <input id="cari" class="search" type="search" placeholder="Cari alat, mis. kompres, pdf, router…" aria-label="Cari alat" autocomplete="off">
+    <div id="kategori" class="chips" role="group" aria-label="Kategori"></div>
+    <div id="daftar"></div>
+  </main>
+  <footer class="wrap footer">
+    Semua alat berjalan di browser Anda. Tidak ada akun, iklan, atau pelacakan.
+  </footer>
+  <script type="module" src="assets/portal.js"></script>
+</body>
+</html>

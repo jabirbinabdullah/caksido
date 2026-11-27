@@ -1,0 +1,9 @@
+{
+  "name": "kotak-alat",
+  "private": true,
+  "description": "Portal alat praktis untuk HP, PC, dan rumah digital. Hanya dipakai untuk menjalankan tes; situsnya tanpa build step.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.cjs\"",
+    "ikon": "node scripts/buat-ikon.cjs"
+  }
+}

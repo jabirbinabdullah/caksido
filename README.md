@@ -1,6 +1,16 @@
 # new-enviro
 
-Repositori eksperimen untuk menjalankan **sesi Claude Code sepenuhnya dari ponsel Android** — tanpa laptop atau PC.
+Rumah bagi **Kotak Alat**: portal alat praktis untuk HP, PC, dan rumah digital, dibuat untuk pengguna di Indonesia. Semua alat berjalan di browser dan memproses file di perangkat pengguna. Rencana lengkapnya ada di [`plans/pending/portal-utility.md`](plans/pending/portal-utility.md).
+
+## Menjalankan
+
+- Situs: buka `index.html` lewat server statis apa pun (mis. `npx serve .`). Tidak ada build step.
+- Tes: `npm test` (butuh Node 22 dan pustaka `playwright`).
+- Ikon PNG dibuat ulang dari `assets/icons/icon.svg` dengan `npm run ikon`.
+
+## Latar belakang
+
+Repositori ini juga eksperimen menjalankan **sesi Claude Code sepenuhnya dari ponsel Android**, tanpa laptop atau PC.
 
 ## Tujuan
 
