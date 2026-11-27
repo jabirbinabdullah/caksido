@@ -14,7 +14,7 @@ export const ALAT = [
     deskripsi: 'Kecilkan foto KTP, KK, atau ijazah sampai batas upload (mis. maks 200 KB).',
     kategori: 'hp',
     kataKunci: ['kompres', 'resize', 'ukuran', 'kb', 'upload', 'cpns', 'ktp', 'jpg'],
-    status: 'segera',
+    status: 'siap',
   },
   {
     slug: 'gambar-ke-pdf',
@@ -22,7 +22,7 @@ export const ALAT = [
     deskripsi: 'Gabungkan foto dokumen jadi satu file PDF ukuran A4 atau F4.',
     kategori: 'hp',
     kataKunci: ['pdf', 'scan', 'gabung', 'dokumen', 'berkas'],
-    status: 'segera',
+    status: 'siap',
   },
   {
     slug: 'cek-penipuan',
@@ -30,7 +30,7 @@ export const ALAT = [
     deskripsi: 'Tempel pesan atau link mencurigakan, lihat tanda-tanda bahayanya.',
     kategori: 'hp',
     kataKunci: ['penipuan', 'scam', 'apk', 'phishing', 'link', 'hoaks', 'kurir', 'undangan'],
-    status: 'segera',
+    status: 'siap',
   },
   {
     slug: 'rumah-digital',
@@ -38,6 +38,6 @@ export const ALAT = [
     deskripsi: 'Amankan dan optimalkan router Wi-Fi, HP, smart TV, dan CCTV di rumah.',
     kategori: 'rumah',
     kataKunci: ['router', 'wifi', 'indihome', 'cctv', 'tv', 'android', 'keamanan', 'password'],
-    status: 'segera',
+    status: 'siap',
   },
 ];

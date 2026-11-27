@@ -1,6 +1,6 @@
 // Service worker: simpan halaman portal agar bisa dibuka offline.
 // Naikkan VERSI setiap kali daftar BERKAS berubah.
-const VERSI = 'v1';
+const VERSI = 'v2';
 const CACHE = `kotak-alat-${VERSI}`;
 const BERKAS = [
   './',
@@ -10,7 +10,20 @@ const BERKAS = [
   'assets/portal.js',
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',
+  'assets/icons/icon-512.png',
+  'assets/alat.js',
   'tools/registry.js',
+  'tools/kompres-foto/',
+  'tools/kompres-foto/app.js',
+  'tools/gambar-ke-pdf/',
+  'tools/gambar-ke-pdf/app.js',
+  'tools/gambar-ke-pdf/pdf.js',
+  'tools/cek-penipuan/',
+  'tools/cek-penipuan/app.js',
+  'tools/cek-penipuan/aturan.js',
+  'tools/rumah-digital/',
+  'tools/rumah-digital/app.js',
+  'tools/rumah-digital/data.js',
 ];
 
 self.addEventListener('install', (e) => {

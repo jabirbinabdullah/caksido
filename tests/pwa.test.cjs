@@ -45,3 +45,20 @@ test('beranda tetap terbuka saat offline setelah kunjungan pertama', async () =>
   assert.ok(await page.locator('.card').count() > 0);
   await ctx.close();
 });
+
+test('halaman alat juga terbuka saat offline', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(10_000);
+  await page.goto(srv.url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await ctx.setOffline(true);
+  for (const slug of ['kompres-foto', 'gambar-ke-pdf', 'cek-penipuan', 'rumah-digital']) {
+    await page.goto(srv.url + `tools/${slug}/`);
+    await page.waitForSelector('.tool-head h1');
+  }
+  await page.goto(srv.url + 'tools/rumah-digital/');
+  await page.waitForSelector('.cek'); // modul data juga dari cache
+  await ctx.close();
+});

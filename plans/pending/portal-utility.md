@@ -137,6 +137,9 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Format aplikasi (disetujui) | PWA | Dijawab pemilik repo |
 | Runner tes | `node --test` + pustaka `playwright` yang sudah terpasang | Tanpa memasang dependensi baru; `npx playwright test` di rencana awal butuh @playwright/test |
 | Nama portal | "Kotak Alat" (sementara) | Butuh nama yang tampil di beranda dan saat di-install; mudah diganti di index.html dan manifest |
+| Penyusun PDF (A3) | Ditulis sendiri (`tools/gambar-ke-pdf/pdf.js`), bukan pdf-lib dari CDN | Gambar JPEG cukup disematkan langsung; tanpa dependensi dan tetap offline. Divalidasi dengan pdfinfo/pdftoppm |
+| Login router (D1) | Cara mencari alamat gateway + alamat umum, **tanpa** daftar password bawaan per ISP | Daftar password per ISP tidak bisa diverifikasi dan cepat usang; stiker di modem adalah sumber yang benar |
+| Alur PR | Fase 2 ikut masuk PR #1 | Diminta pemilik repo ("lanjut fase 2 sekarang") sebelum PR #1 digabung |
 | Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
 | Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
 | MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
@@ -144,6 +147,8 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Cakupan D1 (disetujui) | Router, HP Android, smart TV, CCTV; PC/printer/IoT nanti | Dipilih pemilik repo |
 
 ## Belum ditentukan
+- Nama portal: usulan "Beresin" menunggu keputusan pemilik; sementara "Kotak Alat".
+- Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id) perlu dicek pemilik masih aktif sebelum publikasi.
 - Pengaturan repo yang harus dilakukan pemilik sendiri (sesi ini tidak diizinkan mengubah pengaturan): jadikan `main` sebagai branch default, ubah repo jadi publik, aktifkan GitHub Pages.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
@@ -157,5 +162,5 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Fase | Status |
 | --- | --- |
 | 1 Kerangka portal | Selesai (PR fase 1), 7 tes lolos |
-| 2 Alat gelombang pertama | Belum mulai |
+| 2 Alat gelombang pertama | Selesai (masuk PR #1); 34 tes lolos |
 | 3 Publikasi | Belum mulai |
