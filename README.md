@@ -29,7 +29,9 @@ Daftar lengkap ide dan urutannya ada di [rencana pengembangan](plans/pending/por
 
 ## Cara memakai
 
-CAKSIDO adalah aplikasi web progresif (PWA). Setelah situsnya terbit, Anda bisa:
+Situs: **https://jabirbinabdullah.github.io/caksido/**
+
+CAKSIDO adalah aplikasi web progresif (PWA). Anda bisa:
 - membukanya langsung di browser HP atau PC, atau
 - memasangnya ke layar utama HP: buka menu browser lalu pilih **"Tambahkan ke layar utama"** atau **"Instal aplikasi"**. Setelah itu alat tetap bisa dipakai tanpa internet.
 
@@ -57,6 +59,8 @@ plans/                   Rencana pengembangan
 2. Daftarkan alat di `tools/registry.js`.
 3. Tambahkan berkasnya ke daftar `BERKAS` di `sw.js` dan naikkan `VERSI`.
 4. Tulis tesnya di `tests/<nama-alat>.test.cjs`.
+
+**Penerbitan:** setiap perubahan di `main` dites lalu diterbitkan otomatis ke GitHub Pages oleh `.github/workflows/situs.yml`. Hanya berkas situs (`index.html`, `manifest.webmanifest`, `sw.js`, `assets/`, `tools/`) yang ikut terbit.
 
 **Ikon:** PNG dibuat ulang dari `assets/icons/icon.svg` dengan `npm run ikon`.
 

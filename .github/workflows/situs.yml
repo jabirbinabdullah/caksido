@@ -1,0 +1,57 @@
+name: Tes dan terbitkan situs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: situs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Situs tidak punya dependensi; Playwright hanya untuk tes.
+      # Versinya disamakan dengan lingkungan pengembangan.
+      - name: Pasang Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Jalankan tes
+        run: npm test
+
+  terbitkan:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: tes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Hanya berkas situs yang diterbitkan; tes, rencana, dan skrip tidak ikut.
+      - name: Siapkan berkas situs
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js assets tools _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
