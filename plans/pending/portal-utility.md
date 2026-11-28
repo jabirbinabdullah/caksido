@@ -154,7 +154,7 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 ## Belum ditentukan
 - Ikon dan maskot "Cak Sido" (muda, pintar, ramah): gaya visual, pose, dan siapa pembuatnya belum ditentukan; ikon sekarang sementara.
 - Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id): dicek pemilik pada langkah terakhir sebelum peluncuran (lihat Langkah 3.2).
-- Pengaturan repo oleh pemilik (2026-11-28): repo sudah di-rename menjadi `caksido` dan publik. Branch default masih `ccr-1d126e27-ry60t0` (belum `main`); GitHub Pages belum aktif.
+- Pengaturan repo selesai (2026-11-28): repo `caksido` publik, default `main`, Pages dari GitHub Actions, environment `github-pages` mengizinkan `main`.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
 
@@ -168,4 +168,4 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | --- | --- |
 | 1 Kerangka portal | Selesai, PR #1 digabung 2026-11-28 |
 | 2 Alat gelombang pertama | Selesai, PR #1 digabung 2026-11-28; 34 tes lolos |
-| 3 Publikasi | Langkah 3.1 dikerjakan (PR #2): workflow `.github/workflows/situs.yml` |
+| 3 Publikasi | 3.1 selesai 2026-11-28: situs terbit di https://jabirbinabdullah.github.io/caksido/ (PR #2). 3.2 (cek tautan) menunggu pemilik |
