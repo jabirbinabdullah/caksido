@@ -1,6 +1,6 @@
 // Service worker: simpan halaman portal agar bisa dibuka offline.
 // Naikkan VERSI setiap kali daftar BERKAS berubah.
-const VERSI = 'v3';
+const VERSI = 'v4';
 const CACHE = `caksido-${VERSI}`;
 const BERKAS = [
   './',
@@ -12,6 +12,7 @@ const BERKAS = [
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'assets/alat.js',
+  'assets/teks.js',
   'tools/registry.js',
   'tools/kompres-foto/',
   'tools/kompres-foto/app.js',

@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const RINGKASAN = {
   bahaya: ['Sangat mungkin penipuan', 'Jangan klik tautan, jangan pasang aplikasi, dan jangan beri kode apa pun.'],
   waspada: ['Perlu waspada', 'Ada tanda yang sering dipakai penipu. Cek dulu lewat jalur resmi sebelum bertindak.'],
-  aman: ['Tidak ditemukan tanda penipuan yang umum', 'Tetap hati-hati: penipu terus mengganti caranya.'],
+  aman: ['Belum ditemukan tanda penipuan yang umum', 'Ini bukan jaminan aman. Penipu terus mengganti caranya; bila ragu, cek lewat nomor atau aplikasi resmi.'],
 };
 
 function alert(kelas, judul, isi) {

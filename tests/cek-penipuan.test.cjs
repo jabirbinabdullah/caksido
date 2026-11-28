@@ -37,7 +37,7 @@ const AMAN = [
 ];
 
 for (const [id, pesan] of BAHAYA) {
-  test(`bahaya: ${id}`, () => {
+  test(`[FR-012] bahaya: ${id}`, () => {
     const h = aturan.periksa(pesan);
     assert.equal(h.tingkat, 'bahaya', JSON.stringify(h.temuan.map((t) => t.id)));
     assert.ok(h.temuan.some((t) => t.id === id), `temuan "${id}" tidak ada: ${h.temuan.map((t) => t.id)}`);
@@ -45,7 +45,7 @@ for (const [id, pesan] of BAHAYA) {
 }
 
 for (const [id, pesan] of WASPADA) {
-  test(`waspada: ${id}`, () => {
+  test(`[FR-012] waspada: ${id}`, () => {
     const h = aturan.periksa(pesan);
     assert.equal(h.tingkat, 'waspada', JSON.stringify(h.temuan.map((t) => t.id)));
     assert.ok(h.temuan.some((t) => t.id === id));
@@ -53,7 +53,7 @@ for (const [id, pesan] of WASPADA) {
 }
 
 for (const pesan of AMAN) {
-  test(`aman: ${pesan.slice(0, 40)}`, () => {
+  test(`[FR-014] aman: ${pesan.slice(0, 40)}`, () => {
     const h = aturan.periksa(pesan);
     assert.equal(h.tingkat, 'aman', JSON.stringify(h.temuan.map((t) => t.id)));
   });
@@ -83,6 +83,10 @@ test('halaman: tempel pesan lalu periksa menampilkan hasil', async (t) => {
   await page.fill('#pesan', AMAN[0]);
   await page.click('#periksa');
   await page.locator('#hasil .alert.aman').waitFor();
+  // FR-014: hasil tanpa temuan tidak boleh berbunyi "pasti aman"
+  const teksAman = await page.locator('#hasil .alert.aman').textContent();
+  assert.match(teksAman, /Belum ditemukan/);
+  assert.match(teksAman, /bukan jaminan/);
   const lebih = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(lebih <= 0);
   assert.deepEqual(galat, []);

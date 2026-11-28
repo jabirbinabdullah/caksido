@@ -2,7 +2,7 @@
 
 **Cakap Kelola Sistem Digital Optimal**, dibaca *"Cak Sido"*.
 
-CAKSIDO adalah kumpulan alat praktis gratis untuk urusan HP, PC, dan rumah digital sehari-hari, dibuat untuk pengguna di Indonesia. Cukup buka di browser, tanpa daftar akun, dan tetap bisa dipakai saat offline.
+CAKSIDO adalah kumpulan alat praktis gratis untuk urusan HP, PC, dan rumah digital sehari-hari, dibuat untuk pengguna di Indonesia. Cukup buka di browser, tanpa daftar akun, dan tetap bisa dipakai saat offline. Tulisan bisa diperbesar dengan tombol **Aa** di pojok kanan atas.
 
 > **Privasi lebih dulu.** Semua alat berjalan di perangkat Anda sendiri. Foto KTP, dokumen, dan pesan yang Anda periksa tidak pernah dikirim ke server mana pun. Tanpa akun, iklan, atau pelacakan.
 
@@ -27,6 +27,12 @@ Daftar lengkap ide dan urutannya ada di [rencana pengembangan](plans/pending/por
 
 "Cak" adalah sapaan akrab khas Jawa Timur yang dikenal luas di Indonesia. CAKSIDO akan punya **ikon dan maskot Cak Sido**: sosok yang terlihat muda, pintar, dan ramah, yang menemani pengguna membereskan urusan digitalnya. Ikon yang dipakai sekarang masih sementara.
 
+## Arah ke depan
+
+Kumpulan alat ini adalah tahap awal. Berikutnya direncanakan **asisten percakapan Cak Sido**: pengguna cukup menceritakan masalah HP-nya dengan bahasa sehari-hari dan dipandu langkah demi langkah, dengan perhatian khusus pada orang tua dan pengguna yang awam teknologi. Sebelum dibangun, ide ini diuji dulu bersama calon pengguna. Lihat [keputusan arah produk](docs/adr/0001-caksido-dan-digital-companion.md), [keterlacakan kebutuhan](docs/keterlacakan.md), dan [panduan uji kegunaan](docs/uji-kegunaan.md).
+
+Alat yang sudah ada akan tetap memproses data di perangkat Anda. Fitur yang kelak memakai layanan AI akan diberi tanda jelas dan selalu meminta persetujuan Anda lebih dulu.
+
 ## Cara memakai
 
 Situs: **https://jabirbinabdullah.github.io/caksido/**
@@ -47,6 +53,7 @@ tools/<nama-alat>/       Satu folder per alat (index.html + app.js)
 manifest.webmanifest     Manifest PWA
 sw.js                    Service worker untuk mode offline
 tests/                   Tes otomatis (node:test + Playwright)
+docs/                    Keputusan arah (ADR), keterlacakan, uji kegunaan
 plans/                   Rencana pengembangan
 ```
 

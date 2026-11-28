@@ -1,3 +1,5 @@
+import './teks.js';
+
 // Utilitas bersama untuk halaman alat.
 
 export function formatUkuran(byte) {
