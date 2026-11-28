@@ -1,6 +1,10 @@
 # new-enviro
 
-Rumah bagi **Kotak Alat**: portal alat praktis untuk HP, PC, dan rumah digital, dibuat untuk pengguna di Indonesia. Semua alat berjalan di browser dan memproses file di perangkat pengguna. Rencana lengkapnya ada di [`plans/pending/portal-utility.md`](plans/pending/portal-utility.md).
+Rumah bagi **CAKSIDO** (*Cakap Kelola Sistem Digital Optimal*): portal alat praktis untuk HP, PC, dan rumah digital, dibuat untuk pengguna di Indonesia. Semua alat berjalan di browser dan memproses file di perangkat pengguna. Rencana lengkapnya ada di [`plans/pending/portal-utility.md`](plans/pending/portal-utility.md).
+
+## Identitas: Cak Sido
+
+Nama CAKSIDO juga dibaca **"Cak Sido"**. "Cak" adalah sapaan akrab khas Jawa Timur yang dikenal luas di Indonesia. Portal ini akan punya **ikon dan maskot Cak Sido**: sosok yang terlihat muda, pintar, dan ramah, yang menemani pengguna membereskan urusan HP, PC, dan rumah digital. Ikon dan maskot masih dalam rencana; ikon sekarang adalah ikon sementara.
 
 ## Menjalankan
 

@@ -1,7 +1,7 @@
 // Service worker: simpan halaman portal agar bisa dibuka offline.
 // Naikkan VERSI setiap kali daftar BERKAS berubah.
-const VERSI = 'v2';
-const CACHE = `kotak-alat-${VERSI}`;
+const VERSI = 'v3';
+const CACHE = `caksido-${VERSI}`;
 const BERKAS = [
   './',
   'index.html',
@@ -33,7 +33,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('kotak-alat-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('caksido-') || k.startsWith('kotak-alat-')) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

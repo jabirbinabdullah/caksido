@@ -1,4 +1,4 @@
-# Portal Utility "new-enviro": alat life-hack, smartphone-hack, dan PC-hack
+# CAKSIDO (Cakap Kelola Sistem Digital Optimal): portal alat life-hack, smartphone-hack, dan PC-hack
 Ticket: belum ada (repositori belum memakai issue tracker)
 Status: **Disetujui 2026-11-27**, sedang dikerjakan.
 
@@ -128,6 +128,11 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 - Verifikasi: workflow GitHub Actions hijau + URL terbuka
 - Diblokir oleh: Fase 1, keputusan hosting
 
+#### Langkah 3.2: Pemeriksaan akhir sebelum peluncuran (Ukuran: XS)
+- Kriteria: pemilik memastikan iasc.ojk.go.id dan cekrekening.id masih aktif; tautan diperbarui bila berubah
+- Verifikasi: konfirmasi pemilik
+- Diblokir oleh: 3.1
+
 ## Log keputusan
 | Keputusan | Pilihan | Alasan |
 | --- | --- | --- |
@@ -136,7 +141,7 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Privasi | Semua diproses di perangkat (usulan) | Dokumen pribadi (KTP/KK) tidak boleh keluar dari perangkat |
 | Format aplikasi (disetujui) | PWA | Dijawab pemilik repo |
 | Runner tes | `node --test` + pustaka `playwright` yang sudah terpasang | Tanpa memasang dependensi baru; `npx playwright test` di rencana awal butuh @playwright/test |
-| Nama portal | "Kotak Alat" (sementara) | Butuh nama yang tampil di beranda dan saat di-install; mudah diganti di index.html dan manifest |
+| Nama portal | **CAKSIDO**, dibaca "Cak Sido" (Cakap Kelola Sistem Digital Optimal) | Dipilih pemilik repo 2026-11-28; "Cak" sapaan akrab khas Jawa Timur |
 | Penyusun PDF (A3) | Ditulis sendiri (`tools/gambar-ke-pdf/pdf.js`), bukan pdf-lib dari CDN | Gambar JPEG cukup disematkan langsung; tanpa dependensi dan tetap offline. Divalidasi dengan pdfinfo/pdftoppm |
 | Login router (D1) | Cara mencari alamat gateway + alamat umum, **tanpa** daftar password bawaan per ISP | Daftar password per ISP tidak bisa diverifikasi dan cepat usang; stiker di modem adalah sumber yang benar |
 | Alur PR | Fase 2 ikut masuk PR #1 | Diminta pemilik repo ("lanjut fase 2 sekarang") sebelum PR #1 digabung |
@@ -147,8 +152,8 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Cakupan D1 (disetujui) | Router, HP Android, smart TV, CCTV; PC/printer/IoT nanti | Dipilih pemilik repo |
 
 ## Belum ditentukan
-- Nama portal: usulan "Beresin" menunggu keputusan pemilik; sementara "Kotak Alat".
-- Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id) perlu dicek pemilik masih aktif sebelum publikasi.
+- Ikon dan maskot "Cak Sido" (muda, pintar, ramah): gaya visual, pose, dan siapa pembuatnya belum ditentukan; ikon sekarang sementara.
+- Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id): dicek pemilik pada langkah terakhir sebelum peluncuran (lihat Langkah 3.2).
 - Pengaturan repo yang harus dilakukan pemilik sendiri (sesi ini tidak diizinkan mengubah pengaturan): jadikan `main` sebagai branch default, ubah repo jadi publik, aktifkan GitHub Pages.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
