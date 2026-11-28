@@ -4,9 +4,8 @@ Status: **Disetujui 2026-11-27**, sedang dikerjakan.
 
 ## Latar belakang
 
-Repositori ini akan menjadi portal berisi alat kecil yang berguna untuk kebanyakan
-pengguna ponsel dan PC di Indonesia. Pengembangannya sendiri dilakukan dari ponsel
-Android lewat sesi Claude Code di cloud. Karena itu stack-nya harus sederhana:
+Repositori `caksido` (dulu `new-enviro`) adalah portal berisi alat kecil yang berguna
+untuk kebanyakan pengguna ponsel dan PC di Indonesia. Stack-nya sengaja sederhana:
 mudah ditinjau di layar kecil dan tanpa langkah build yang rumit.
 
 ## Katalog ide
@@ -154,7 +153,7 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 ## Belum ditentukan
 - Ikon dan maskot "Cak Sido" (muda, pintar, ramah): gaya visual, pose, dan siapa pembuatnya belum ditentukan; ikon sekarang sementara.
 - Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id): dicek pemilik pada langkah terakhir sebelum peluncuran (lihat Langkah 3.2).
-- Pengaturan repo yang harus dilakukan pemilik sendiri (sesi ini tidak diizinkan mengubah pengaturan): jadikan `main` sebagai branch default, ubah repo jadi publik, aktifkan GitHub Pages.
+- Pengaturan repo oleh pemilik (2026-11-28): repo sudah di-rename menjadi `caksido` dan publik. Branch default masih `ccr-1d126e27-ry60t0` (belum `main`); GitHub Pages belum aktif.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
 
