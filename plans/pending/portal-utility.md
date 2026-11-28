@@ -1,12 +1,11 @@
-# Portal Utility "new-enviro": alat life-hack, smartphone-hack, dan PC-hack
+# CAKSIDO (Cakap Kelola Sistem Digital Optimal): portal alat life-hack, smartphone-hack, dan PC-hack
 Ticket: belum ada (repositori belum memakai issue tracker)
-Status: **Keputusan sudah dijawab, menunggu persetujuan akhir**. Belum ada kode yang dibuat.
+Status: **Disetujui 2026-11-27**, sedang dikerjakan.
 
 ## Latar belakang
 
-Repositori ini akan menjadi portal berisi alat kecil yang berguna untuk kebanyakan
-pengguna ponsel dan PC di Indonesia. Pengembangannya sendiri dilakukan dari ponsel
-Android lewat sesi Claude Code di cloud. Karena itu stack-nya harus sederhana:
+Repositori `caksido` (dulu `new-enviro`) adalah portal berisi alat kecil yang berguna
+untuk kebanyakan pengguna ponsel dan PC di Indonesia. Stack-nya sengaja sederhana:
 mudah ditinjau di layar kecil dan tanpa langkah build yang rumit.
 
 ## Katalog ide
@@ -86,12 +85,12 @@ File: `index.html`, `assets/*`, `tools/registry.js`, `manifest.webmanifest`, `sw
 
 #### Langkah 1.1: Beranda + registry alat (Ukuran: S)
 - Kriteria: kartu alat per kategori; pencarian; tanpa scroll horizontal di 360px
-- Verifikasi: `npx playwright test tests/portal.spec.js`
+- Verifikasi: `npm test` (tests/portal.test.cjs)
 - Diblokir oleh: tidak ada
 
 #### Langkah 1.2: PWA offline (Ukuran: S)
 - Kriteria: manifest valid; service worker meng-cache halaman; halaman terbuka saat offline
-- Verifikasi: `npx playwright test tests/pwa.spec.js`
+- Verifikasi: `npm test` (tests/pwa.test.cjs)
 - Diblokir oleh: 1.1
 
 ### Fase 2: Alat gelombang pertama (satu alat = satu irisan vertikal)
@@ -128,6 +127,11 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 - Verifikasi: workflow GitHub Actions hijau + URL terbuka
 - Diblokir oleh: Fase 1, keputusan hosting
 
+#### Langkah 3.2: Pemeriksaan akhir sebelum peluncuran (Ukuran: XS)
+- Kriteria: pemilik memastikan iasc.ojk.go.id dan cekrekening.id masih aktif; tautan diperbarui bila berubah
+- Verifikasi: konfirmasi pemilik
+- Diblokir oleh: 3.1
+
 ## Log keputusan
 | Keputusan | Pilihan | Alasan |
 | --- | --- | --- |
@@ -135,6 +139,11 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Stack | HTML/JS biasa tanpa build (usulan) | Mudah ditinjau di layar kecil; tanpa rantai build |
 | Privasi | Semua diproses di perangkat (usulan) | Dokumen pribadi (KTP/KK) tidak boleh keluar dari perangkat |
 | Format aplikasi (disetujui) | PWA | Dijawab pemilik repo |
+| Runner tes | `node --test` + pustaka `playwright` yang sudah terpasang | Tanpa memasang dependensi baru; `npx playwright test` di rencana awal butuh @playwright/test |
+| Nama portal | **CAKSIDO**, dibaca "Cak Sido" (Cakap Kelola Sistem Digital Optimal) | Dipilih pemilik repo 2026-11-28; "Cak" sapaan akrab khas Jawa Timur |
+| Penyusun PDF (A3) | Ditulis sendiri (`tools/gambar-ke-pdf/pdf.js`), bukan pdf-lib dari CDN | Gambar JPEG cukup disematkan langsung; tanpa dependensi dan tetap offline. Divalidasi dengan pdfinfo/pdftoppm |
+| Login router (D1) | Cara mencari alamat gateway + alamat umum, **tanpa** daftar password bawaan per ISP | Daftar password per ISP tidak bisa diverifikasi dan cepat usang; stiker di modem adalah sumber yang benar |
+| Alur PR | Fase 2 ikut masuk PR #1 | Diminta pemilik repo ("lanjut fase 2 sekarang") sebelum PR #1 digabung |
 | Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
 | Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
 | MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
@@ -142,6 +151,9 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Cakupan D1 (disetujui) | Router, HP Android, smart TV, CCTV; PC/printer/IoT nanti | Dipilih pemilik repo |
 
 ## Belum ditentukan
+- Ikon dan maskot "Cak Sido" (muda, pintar, ramah): gaya visual, pose, dan siapa pembuatnya belum ditentukan; ikon sekarang sementara.
+- Tautan pelaporan di Cek penipuan (iasc.ojk.go.id, cekrekening.id): dicek pemilik pada langkah terakhir sebelum peluncuran (lihat Langkah 3.2).
+- Pengaturan repo oleh pemilik (2026-11-28): repo sudah di-rename menjadi `caksido` dan publik. Branch default masih `ccr-1d126e27-ry60t0` (belum `main`); GitHub Pages belum aktif.
 - Gelombang kedua (A2, A7, B2–B6, C1–C4): diurutkan ulang setelah MVP dipakai.
 - A2 pas foto dengan ganti latar merah/biru otomatis: butuh model segmentasi di perangkat; masih kabur, diriset saat diambil.
 
@@ -153,6 +165,6 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 ## Progres
 | Fase | Status |
 | --- | --- |
-| 1 Kerangka portal | Belum mulai |
-| 2 Alat gelombang pertama | Belum mulai |
+| 1 Kerangka portal | Selesai (PR fase 1), 7 tes lolos |
+| 2 Alat gelombang pertama | Selesai (masuk PR #1); 34 tes lolos |
 | 3 Publikasi | Belum mulai |

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Penipuan</title>
+  <meta name="description" content="Tempel pesan atau link mencurigakan dan lihat tanda-tanda penipuannya. Diperiksa di HP Anda, tidak dikirim ke mana pun.">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a class="back" href="../../">← Semua alat</a></div>
+  </header>
+  <main class="wrap">
+    <section class="tool-head">
+      <h1>Cek penipuan</h1>
+      <p>Tempel pesan WhatsApp/SMS atau link yang mencurigakan. Pesan diperiksa di perangkat ini dan tidak dikirim ke mana pun.</p>
+    </section>
+
+    <div class="panel">
+      <label class="field">
+        <span>Pesan atau link</span>
+        <textarea id="pesan" placeholder="Contoh: Paket Anda tertahan, cek resi di Lihat_Foto_Resi.apk"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" id="periksa" type="button">Periksa</button>
+        <button class="btn secondary" id="tempel" type="button" hidden>Tempel dari clipboard</button>
+      </div>
+    </div>
+
+    <div id="hasil" aria-live="polite"></div>
+
+    <div class="panel">
+      <h2>Kalau sudah terlanjur</h2>
+      <ul>
+        <li>Sudah memasang APK: matikan data/Wi-Fi, hapus aplikasinya, lalu segera telepon bank Anda untuk memblokir akses.</li>
+        <li>Sudah memberi OTP/PIN: telepon call center resmi bank atau e-wallet sekarang juga dan minta akun dibekukan.</li>
+        <li>Sudah transfer: hubungi bank Anda dan laporkan ke Indonesia Anti-Scam Centre (IASC) milik OJK di <a href="https://iasc.ojk.go.id" rel="noopener">iasc.ojk.go.id</a>.</li>
+        <li>Cek apakah rekening tujuan pernah dilaporkan di <a href="https://cekrekening.id" rel="noopener">cekrekening.id</a>.</li>
+      </ul>
+      <p class="note">Hasil pemeriksaan ini hanya petunjuk berdasarkan pola penipuan yang umum. Pesan yang lolos belum tentu aman; bila ragu, hubungi pihak terkait lewat nomor atau aplikasi resminya.</p>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

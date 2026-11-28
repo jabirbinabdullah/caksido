@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gambar ke PDF</title>
+  <meta name="description" content="Gabungkan foto dokumen menjadi satu PDF ukuran A4 atau F4. Diproses di HP Anda, tidak diunggah.">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a class="back" href="../../">← Semua alat</a></div>
+  </header>
+  <main class="wrap">
+    <section class="tool-head">
+      <h1>Gambar ke PDF</h1>
+      <p>Gabungkan foto KTP, KK, ijazah, atau hasil foto dokumen menjadi satu file PDF. Semua diproses di perangkat ini.</p>
+    </section>
+
+    <div class="panel">
+      <label class="drop" id="drop">
+        <strong>Tambah foto</strong>
+        atau seret ke sini. Satu foto = satu halaman.
+        <input id="file" type="file" accept="image/*" multiple>
+      </label>
+    </div>
+
+    <div class="panel" id="halaman-panel" hidden>
+      <h2>Urutan halaman</h2>
+      <ul class="list" id="halaman"></ul>
+    </div>
+
+    <div class="panel" id="opsi-panel" hidden>
+      <h2>Pengaturan</h2>
+      <label class="field">
+        <span>Ukuran kertas</span>
+        <select id="kertas">
+          <option value="A4" selected>A4 (21 × 29,7 cm)</option>
+          <option value="F4">F4 / Folio (21,5 × 33 cm)</option>
+          <option value="Letter">Letter</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Orientasi</span>
+        <select id="orientasi">
+          <option value="otomatis" selected>Otomatis, mengikuti foto</option>
+          <option value="potret">Selalu potret</option>
+          <option value="lanskap">Selalu lanskap</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Margin</span>
+        <select id="margin">
+          <option value="0">Tanpa margin</option>
+          <option value="10" selected>Kecil (1 cm)</option>
+          <option value="20">Sedang (2 cm)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Kualitas</span>
+        <select id="kualitas">
+          <option value="standar" selected>Standar (tajam, file lebih besar)</option>
+          <option value="hemat">Hemat (file kecil, cocok untuk upload)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Nama file</span>
+        <input id="nama" type="text" value="dokumen" autocomplete="off">
+      </label>
+      <div class="row">
+        <button class="btn" id="buat" type="button">Buat PDF</button>
+        <span class="note" id="status" role="status"></span>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
