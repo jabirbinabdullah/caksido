@@ -132,6 +132,26 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 - Verifikasi: konfirmasi pemilik
 - Diblokir oleh: 3.1
 
+### Fase 4: Selaras dengan Digital Companion (ADR-0001)
+Selesai bila: requirement DC yang cocok untuk PWA diterapkan dan ditandai di tes; paket uji kegunaan siap dipakai; keputusan arah dicatat.
+
+#### Langkah 4.1: Catat keputusan dan keterlacakan (Ukuran: XS)
+- Kriteria: `docs/adr/0001-caksido-dan-digital-companion.md`, `docs/keterlacakan.md`
+- Diblokir oleh: tidak ada
+#### Langkah 4.2: Mode teks besar + target sentuh 44px (Ukuran: S)
+- Kriteria: FR-022, NFR-002; pilihan tersimpan di perangkat; tidak ada scroll samping di 360px
+- Verifikasi: `npm test` (tests/aksesibilitas.test.cjs)
+- Diblokir oleh: tidak ada
+#### Langkah 4.3: Paket uji kegunaan (Ukuran: S)
+- Kriteria: `docs/uji-kegunaan.md` (naskah, 8 tugas, lembar catatan, metrik DC-01 §9)
+- Verifikasi: dipakai pemilik dengan 5–8 peserta
+- Diblokir oleh: tidak ada
+#### Langkah 4.4: Uji kegunaan putaran 1 (dikerjakan pemilik)
+- Kriteria: hasil dirangkum sesuai bagian 8 paket uji
+- Diblokir oleh: 4.3
+#### Langkah 4.5: ADR teknis Digital Companion (TBD-01 s.d. 07)
+- Diblokir oleh: 4.4
+
 ## Log keputusan
 | Keputusan | Pilihan | Alasan |
 | --- | --- | --- |
@@ -145,6 +165,8 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Login router (D1) | Cara mencari alamat gateway + alamat umum, **tanpa** daftar password bawaan per ISP | Daftar password per ISP tidak bisa diverifikasi dan cepat usang; stiker di modem adalah sumber yang benar |
 | Alur PR | Fase 2 ikut masuk PR #1 | Diminta pemilik repo ("lanjut fase 2 sekarang") sebelum PR #1 digabung |
 | CI Playwright | `npm install --no-save playwright@1.63.0` di CI, bukan devDependency | Situs tetap tanpa dependensi; versi sama dengan lingkungan pengembangan |
+| Arah produk (2026-11-28) | ADR-0001 pilihan (a): CAKSIDO = tahap awal Digital Companion, merek sama, Cak Sido = persona asisten | Diterima pemilik setelah meninjau paket DC v0.1 |
+| Paket DC di repo | Tidak disalin ke repo publik; hanya dirujuk | Dokumen kerja internal pemilik |
 | Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
 | Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
 | MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
@@ -168,4 +190,5 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | --- | --- |
 | 1 Kerangka portal | Selesai, PR #1 digabung 2026-11-28 |
 | 2 Alat gelombang pertama | Selesai, PR #1 digabung 2026-11-28; 34 tes lolos |
+| 4 Selaras Digital Companion | 4.1–4.3 dikerjakan (PR berikutnya); 4.4 menunggu pemilik |
 | 3 Publikasi | 3.1 selesai 2026-11-28: situs terbit di https://jabirbinabdullah.github.io/caksido/ (PR #2). 3.2 (cek tautan) menunggu pemilik |

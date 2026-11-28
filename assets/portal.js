@@ -1,3 +1,4 @@
+import './teks.js';
 import { KATEGORI, ALAT } from '../tools/registry.js';
 
 const $cari = document.getElementById('cari');
