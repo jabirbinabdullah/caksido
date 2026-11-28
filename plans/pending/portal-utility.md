@@ -144,6 +144,7 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 | Penyusun PDF (A3) | Ditulis sendiri (`tools/gambar-ke-pdf/pdf.js`), bukan pdf-lib dari CDN | Gambar JPEG cukup disematkan langsung; tanpa dependensi dan tetap offline. Divalidasi dengan pdfinfo/pdftoppm |
 | Login router (D1) | Cara mencari alamat gateway + alamat umum, **tanpa** daftar password bawaan per ISP | Daftar password per ISP tidak bisa diverifikasi dan cepat usang; stiker di modem adalah sumber yang benar |
 | Alur PR | Fase 2 ikut masuk PR #1 | Diminta pemilik repo ("lanjut fase 2 sekarang") sebelum PR #1 digabung |
+| CI Playwright | `npm install --no-save playwright@1.63.0` di CI, bukan devDependency | Situs tetap tanpa dependensi; versi sama dengan lingkungan pengembangan |
 | Hosting (disetujui) | Repo publik + GitHub Pages | Gratis; kode terbuka menambah kepercayaan bahwa file tidak diunggah |
 | Alur kerja (disetujui) | Branch `main` (default) + satu PR per fase | Bisa ditinjau dari ponsel |
 | MVP (disetujui) | A1+A3, A4, D1 | Dipilih pemilik repo; B1 dan A5/A6 ke gelombang kedua |
@@ -165,6 +166,6 @@ Selesai bila: situs bisa dibuka dari URL publik di ponsel.
 ## Progres
 | Fase | Status |
 | --- | --- |
-| 1 Kerangka portal | Selesai (PR fase 1), 7 tes lolos |
-| 2 Alat gelombang pertama | Selesai (masuk PR #1); 34 tes lolos |
-| 3 Publikasi | Belum mulai |
+| 1 Kerangka portal | Selesai, PR #1 digabung 2026-11-28 |
+| 2 Alat gelombang pertama | Selesai, PR #1 digabung 2026-11-28; 34 tes lolos |
+| 3 Publikasi | Langkah 3.1 dikerjakan (PR #2): workflow `.github/workflows/situs.yml` |
